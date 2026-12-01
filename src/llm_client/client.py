@@ -1,7 +1,5 @@
 import httpx
-
-DEFAULT_ENDPOINT = "http://localhost:11434/api/chat"
-DEFAULT_MODEL = "llama3.2:3b"
+from llm_client.constants import DEFAULT_ENDPOINT, DEFAULT_MODEL
 
 class OllamaClient:
     def __init__(self, model: str = DEFAULT_MODEL, endpoint: str = DEFAULT_ENDPOINT):
