@@ -84,6 +84,8 @@ Here's one:
 ```
 
 ## Experiment with async and sync
+> The async was slower than the sync here, the reason is that here the bottleneck is all three prompts land on one model running on one GPU, hence the concurrent requests are queued up and executed sequentially, plus a overhead for `asyncio.gather`. Asyncio will come into use when there are multiple IO operations are involved, where the concurrent requests are merged into shared GPU instead of queueing them, 
+
 ### 3 prompts with async
 ```
 % python3 -m llm_client.cli "What is entropy?" "Explain TCP" "Why do cats purr?" --mode async
