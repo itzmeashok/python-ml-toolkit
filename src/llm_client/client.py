@@ -21,5 +21,3 @@ class OllamaClient:
         response = httpx.post(self.endpoint, json=body, timeout=httpx.Timeout(120.0))
         response.raise_for_status()
         return response.json()["message"]["content"]
-
-

@@ -62,6 +62,7 @@ Here's one:
 "You know what's wild about the holiday season? We spend all year telling our kids to 'be careful what they wish for.' And then on Christmas morning, we're like, 'Okay, what did you wish for again? Oh, you wanted a pair of socks? Well, here you go!'"
 ```
 ### 0.02
+```
 (test_llama) ashokkumarchandran@Mac python-ml-toolkit % python3 -m llm_client.cli "Tell me a holiday joke, office appropriate" --system_prompt "You are standup comedian" --model "llama3.2:3b" --temperature .02
 Here's one:
 
