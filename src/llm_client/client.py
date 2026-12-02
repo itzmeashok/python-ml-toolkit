@@ -1,3 +1,4 @@
+from __future__ import annotations 
 import httpx
 from llm_client.constants import DEFAULT_ENDPOINT, DEFAULT_MODEL
 
@@ -6,7 +7,13 @@ class OllamaClient:
         self.model = model
         self.endpoint = endpoint
 
-    def chat(self, system_prompt: str, user_prompt: str, temperature: float = 0.7) -> str:
+    def chat(
+            self, 
+            system_prompt: str, 
+            user_prompt: str, 
+            temperature: float = 0.7,
+            keep_alive: str | int | None = None,
+            ) -> str:
         body = {
             "model": self.model,
             "messages": [
@@ -16,6 +23,8 @@ class OllamaClient:
             "options": {"temperature": temperature},
             "stream": False,
         }
+        if keep_alive:
+            body["keep_alive"] = keep_alive
         response = httpx.post(self.endpoint, json=body, timeout=httpx.Timeout(120.0))
         response.raise_for_status()
         return response.json()["message"]["content"]
