@@ -10,7 +10,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 ```bash
 # Pin Python version (creates .python-version)
-uv python pin 3.10
+uv python pin 3.12
 
 # Create .venv automatically (first time)
 uv venv
@@ -70,6 +70,16 @@ uv run llm-client "What is entropy?" "Explain TCP" "Why do cats purr?" --mode as
 ```bash
 uv run pytest   
 ```
+
+## Importance of type - hints
+`argparse` returns everything as a **string** by default. Without `type=float` on the CLI *and* a type hint on the client, a string like `"0.7"` would silently flow into the Ollama API body:
+
+```json
+{"options": {"temperature": "0.7"}}
+```
+Ollama expects a number and returns a 400 Bad Request — a runtime error you only discover when you actually hit the endpoint. With the type hint, a type checker (mypy, pyright, or your IDE) flags the mistake before you run anything.
+The type hint is the middle layer, it catches the bug while you're still in the editor, not when the API call fails 3 seconds later with an opaque HTTP error.
+For `keep_alive: str | int | None`, the union makes it explicit that both "5m" (Ollama duration string) and 300 (seconds as int) are valid, and None means "don't set it". Without the hint, a reader has to guess what's acceptable.
 
 ## Fun with different temperature 
 > Higher temperature is more creative uses more different words, while the lower temperature repeats the same words. 
