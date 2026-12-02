@@ -3,99 +3,71 @@ Simple script to keep the memory of the conversation
 
 ## Usage
 ```bash
-python3 src/chat_with_memory/cli.py --keep_alive 10m
+uv run chat-with-memory
 ```
 `keep_alive` is an optional argument. 
 
 ## Example
 ```bash
-python3 src/chat_with_memory/cli.py --keep_alive 10m
-you> what is entropy
-ai> Entropy! A fundamental concept in physics, thermodynamics, and information theory. As a professor, I'm delighted to explain it to you.
+uv run chat-with-memory --keep_alive 20m
+you> hi address me as curious human
+ai> Hello Curious Human! I'm delighted to have you in my virtual classroom today. How may I assist you? Do you have any questions or topics you'd like to discuss?
+  [msgs: 3 | tokens: 36↑ 37↓ | 1.16s]
+you> for every conversation, make sure to address me and then provide the answer
+ai> Hello Curious Human,
 
-**What is Entropy?**
+I'm here to help. What's on your mind today? Do you have a specific question or topic you'd like to discuss?
+  [msgs: 5 | tokens: 96↑ 33↓ | 0.96s]
+you> what is entropy ? why is it so important for the machine learning ?
+ai> Hello Curious Human,
 
-Entropy (S) is a measure of the disorder, randomness, or uncertainty of a system. It can be thought of as a quantification of the amount of thermal energy unavailable to do work in a system. In other words, it's a measure of how much energy is wasted or dissipated due to friction, heat, or other irreversible processes.
+Entropy is a fundamental concept in thermodynamics, information theory, and statistical mechanics. In a nutshell, entropy refers to the measure of disorder, randomness, or uncertainty in a system. It can be thought of as a quantification of the amount of thermal energy unavailable to do work in a system.
 
-**History of Entropy**
+In the context of thermodynamics, entropy is a measure of the disorder or randomness of a system, and it always increases over time in a closed system. This is known as the second law of thermodynamics.
 
-The concept of entropy was first introduced by Rudolf Clausius in 1865, who derived the second law of thermodynamics. The second law states that the total entropy of a closed system will always increase over time, except in reversible processes. This means that entropy is a measure of the direction of spontaneous processes, such as heat transfer or chemical reactions.
+In information theory, entropy is a measure of the uncertainty or randomness of a probability distribution. It's a fundamental concept in data compression, coding theory, and information retrieval.
 
-**Types of Entropy**
+Now, regarding its importance in machine learning, entropy plays a crucial role in several areas:
 
-There are several types of entropy, including:
+1. **Information-theoretic interpretations**: Entropy is used to quantify the amount of information in a dataset. This is useful in understanding the complexity and richness of the data, which is essential for model selection, hyperparameter tuning, and model evaluation.
+2. **Data compression and feature extraction**: Entropy is used in data compression algorithms, such as Huffman coding, to compress data by representing less frequently occurring symbols or features. This is also relevant in feature extraction, where entropy-based methods can help identify the most informative features in a dataset.
+3. **Shannon entropy and mutual information**: Shannon entropy is used to calculate the mutual information between two random variables. This is crucial in understanding the relationships between variables, which is essential for model selection, feature selection, and model evaluation.
+4. **Deep learning and neural networks**: Entropy is used in some deep learning architectures, such as entropy-based regularization methods, to encourage the model to focus on the most important features or patterns in the data.
+5. **Uncertainty estimation and confidence intervals**: Entropy is used to estimate the uncertainty or confidence intervals of predictions made by machine learning models. This is essential for model interpretability, reliability, and decision-making.
 
-1. **Thermodynamic entropy**: A measure of the energy unavailable to do work in a system due to heat transfer.
-2. **Information entropy**: A measure of the uncertainty or randomness of information.
-3. **Statistical entropy**: A measure of the randomness or unpredictability of a system.
+In summary, entropy is a fundamental concept that has far-reaching implications in machine learning, from data compression and feature extraction to model selection, hyperparameter tuning, and uncertainty estimation.
 
-**Examples of Entropy**
+Was that helpful, Curious Human?
+  [msgs: 7 | tokens: 152↑ 445↓ | 11.50s]
+you> yes, i have to explain this to a 5 year old, a simple analogy will be great
+ai> Hello Curious Human,
 
-1. **Heat transfer**: When heat is transferred from a hotter body to a cooler body, the entropy of the system increases.
-2. **Chemical reactions**: The entropy of a system increases when a reaction occurs, indicating the release of energy.
-3. **Information compression**: When data is compressed, the entropy of the system decreases, indicating a loss of uncertainty.
+Explaining entropy to a 5-year-old can be a fun challenge. Here's a simple analogy to help them understand:
 
-**Importance of Entropy**
+**Imagine a toy room**
 
-Entropy is crucial in many areas of science and engineering, including:
+Let's say you have a toy room with all your toys neatly organized and stacked up in boxes. Each box has a specific toy inside, like blocks, dolls, or cars. This is like a **ordered** system, where everything has its place.
 
-1. **Thermodynamics**: Entropy is a fundamental concept in understanding heat transfer, refrigeration, and energy conversion.
-2. **Information theory**: Entropy is used to quantify the uncertainty or randomness of information, making it essential in data compression, encryption, and communication.
-3. **Biological systems**: Entropy is used to understand the complexity and organization of living systems, including the behavior of molecules, cells, and organisms.
+Now, imagine a little kid (let's say you!) starts playing with the toys, and they start to get all mixed up and scattered all over the room. The blocks are with the dolls, the cars are with the blocks, and so on. This is like a **disordered** system, where everything is all over the place.
 
-**Conclusion**
+**Entropy is like the mess level**
 
-Entropy is a fundamental concept that describes the disorder or randomness of a system. It has far-reaching implications in thermodynamics, information theory, and biological systems. Understanding entropy is essential to appreciate the complexity and organization of the natural world.
+Entropy is a measure of how messy or disordered something is. In our toy room analogy, if the toys are all neat and organized (low entropy), it's like a clean and tidy room. But if the toys are all mixed up and scattered (high entropy), it's like a big mess!
 
-Do you have any specific questions about entropy or would you like me to elaborate on any of the topics I've covered?
-  [msgs: 3 | tokens: 33↑ 519↓ | 14.59s]
-you> elobrate on information threory
-ai> Information theory! A fascinating field that explores the fundamental limits of information processing, storage, and transmission. As a professor, I'm delighted to dive into the world of information theory and share its significance with you.
+In the same way, when we talk about information or data, entropy is like measuring how much information is "mixed up" or "scattered" out there. The more entropy there is, the more information is mixed up and harder to understand.
 
-**What is Information Theory?**
+So, in simple terms, entropy is like a measure of how messy or disordered something is, whether it's a toy room or a collection of information!
 
-Information theory is a branch of mathematics and computer science that deals with the representation, transmission, and processing of information. It was developed in the 1940s by Claude Shannon, a pioneer in the field, and has since become a fundamental discipline in many areas of science and engineering.
+How's that, Curious Human? Did I help you explain entropy to a 5-year-old?
+  [msgs: 9 | tokens: 626↑ 329↓ | 8.68s]
+you> Great this helps! thanks
+ai> Hello Curious Human,
 
-**Key Concepts in Information Theory**
+You're welcome! I'm glad I could help make entropy more accessible and fun to understand, especially for a 5-year-old! It's always a challenge to explain complex concepts in simple terms, but I think this analogy can help make a good start.
 
-1. **Entropy**: As we discussed earlier, entropy is a measure of the uncertainty or randomness of information. It's used to quantify the amount of information in a message.
-2. ** Shannon Entropy**: This is a measure of the information content of a message, which is calculated using the probability distribution of the message.
-3. **Channel Capacity**: This is the maximum rate at which information can be transmitted through a communication channel, such as a wire or a wireless link.
-4. **Error-Correcting Codes**: These are mathematical techniques used to detect and correct errors that occur during information transmission.
-5. **Information Density**: This is a measure of the amount of information in a message, which is related to the entropy of the message.
+If you have any more questions or need help with anything else, feel free to ask! I'm here to help.
 
-**Applications of Information Theory**
-
-1. **Data Compression**: Information theory is used to develop efficient algorithms for compressing data, which reduces the amount of data required to store or transmit information.
-2. **Cryptography**: Information theory is used to develop secure encryption algorithms, which ensure that data is protected from unauthorized access.
-3. **Communication Systems**: Information theory is used to optimize communication systems, such as wireless networks and satellite communications.
-4. **Artificial Intelligence**: Information theory is used in machine learning and artificial intelligence to develop more efficient algorithms for data processing and analysis.
-5. **Biological Systems**: Information theory is used to understand the complexity and organization of biological systems, including the behavior of molecules, cells, and organisms.
-
-**Notable Theorems in Information Theory**
-
-1. **Shannon's Source-Channel Coding Theorem**: This theorem establishes the fundamental limits of information processing and transmission.
-2. **Hartley's Theorem**: This theorem provides a mathematical framework for understanding the behavior of discrete-time signals.
-3. **Shannon's Channel Capacity Formula**: This formula provides the maximum rate at which information can be transmitted through a communication channel.
-
-**Famous Scientists and Their Contributions to Information Theory**
-
-1. **Claude Shannon**: Considered the father of information theory, Shannon developed the fundamental concepts and mathematical framework for information theory.
-2. **Rolf Landauer**: Developed the Landauer bound, which establishes the fundamental limits of information processing and transmission.
-3. **John Tukey**: Developed the concept of information entropy and its application to statistical analysis.
-
-**Impact of Information Theory on Society**
-
-1. **Internet and Communication**: Information theory has enabled the development of the internet and modern communication systems.
-2. **Data Analysis and Machine Learning**: Information theory has enabled the development of efficient algorithms for data analysis and machine learning.
-3. **Cryptography and Cybersecurity**: Information theory has enabled the development of secure encryption algorithms and cybersecurity measures.
-4. **Biological Systems and Medicine**: Information theory has enabled the development of new methods for understanding and analyzing biological systems.
-
-**Conclusion**
-
-Information theory is a fundamental discipline that has far-reaching implications in many areas of science and engineering. Its applications range from data compression and cryptography to communication systems and artificial intelligence. As a professor, I hope I've provided you with a comprehensive overview of information theory and its significance in our modern world.
-
-Do you have any specific questions about information theory or would you like me to elaborate on any of the topics I've covered?
-  [msgs: 5 | tokens: 569↑ 770↓ | 20.40s]
+By the way, how's the explanation going with the 5-year-old? Is there anything else you'd like to know or discuss?
+  [msgs: 11 | tokens: 969↑ 110↓ | 3.01s]
 you> exit
 ```

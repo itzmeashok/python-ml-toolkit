@@ -4,6 +4,25 @@ Daily learning project — one concept per checkin.
 
 ## Setup
 
+### 0. Install uv and create a virtual env
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh   
+```
+```bash
+# Pin Python version (creates .python-version)
+uv python pin 3.10
+
+# Create .venv automatically (first time)
+uv venv
+
+# Install your project + dev deps (reads pyproject.toml, writes uv.lock)
+uv sync --extra dev
+
+# Add a new dependency (updates pyproject.toml + uv.lock + .venv)
+uv add httpx
+uv add --dev pytest
+```
+
 ### 1. Install Ollama (macOS)
 
 Download from: https://ollama.com/download
@@ -21,39 +40,35 @@ ollama run llama3.2:3b
 
 ### 4. Install Python dependencies
 ```bash
-pip3 install -r requirements.txt
+uv sync --extra dev
 ```
 
-OR
-
-```bash
-pip3 install -e .
-```
 
 ## Usage
 ```bash
-python3 -m llm_client.cli "Your prompt here"
+uv run llm-client "Your prompt here"
 ```
 
 The system prompt, temperature, model and mode can be passed to the cli client. These are optional values. Default mode is aync. 
 ```bash
-python3 -m llm_client.cli "Write a poem" --system_prompt "You are a lyric writer" --model "llama3.2:3b"
+uv run llm-client "Write a poem" --system_prompt "You are a lyric writer" --model "llama3.2:3b"
 ```
 Passing model
 ```bash
-python3 -m llm_client.cli "How to replace a three way switch" --system_prompt "You are the best handyman" --model "llama3.2:3b"
+uv run llm-client "How to replace a three way switch" --system_prompt "You are the best handyman" --model "llama3.2:3b"
 ```
+
 Passing temperature
 ```bash
-python3 -m llm_client.cli "why do birds migrate?" --system_prompt "You are zoologist" --model "llama3.2:3b" --temperature .02
+uv run llm-client "why do birds migrate?" --system_prompt "You are a zoologist" --model "llama3.2:3b" --temperature 0.02   
 ```
 Multiple prompts with aync and sync can be run. 
 ```bash
-python3 -m llm_client.cli "What is entropy?" "Explain TCP" "Why do cats purr?" --mode async
+uv run llm-client "What is entropy?" "Explain TCP" "Why do cats purr?" --mode async   
 ```
 ## Testing
 ```bash
-python3 -m pytest
+uv run pytest   
 ```
 
 ## Fun with different temperature 
@@ -271,7 +286,7 @@ Sync: 3 requests in 42.50s
 ## Model Load Latency — Ollama on Apple Silicon
 
 ```bash
-python3 src/llm_client/bench_model_load.py
+uv run bench
 Scenario              Total (s)   Load (s)
 ------------------------------------------
 a_cold_keep0              1.092      0.793
