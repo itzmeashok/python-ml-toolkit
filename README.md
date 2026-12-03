@@ -334,3 +334,22 @@ c_warm_repeat             0.127      0.001
 ### Recommendation
 
 For latency-sensitive workloads (chat UIs, agent loops, RAG pipelines), set `keep_alive` to at least the expected inter-request gap. For development or low-traffic servers where VRAM is scarce, `keep_alive=0` (or the default 5 min)is safe. The 0.8 s penalty is only paid once per unload event, not per token.  
+
+## Results
+All timings measured locally on a 16GB MacBook Air against a local Ollama model.
+
+### Temperature: near-zerois nearly, not perfectly determinitstic
+- At temperature 0.02, the same joke came back identical twice, then slightly different on a third run.
+- At temperature 09, the outputs varied properly.
+- **Takeaway**: sampling still samples at neal-zero temperature, so low temperature reduces variation but does not guarantee identical output.
+
+### Async vs sync: no gain on a single local model
+- 3 prompts: async 45.14s vs sync 42.50s.
+- **Takeaway**: concurrency does not help here - requests queue on one Ollama model on one Mac. Async would matter with parallel models or remote endpoints, not a single local model.
+
+### keep_alive: warm is ~9x faster than cold
+| Condition | Total| Load |
+|---|---|---|
+|Cold, keep_alive=0 (both runs)|~1.09s|~0.80s|
+|Warm repeat, keep_alive=5m|0.127s|.001s|
+- **Takeaway**: the cold cost is consistent (±15ms) and the page cache absorbs the disk read, so the real cold-start cost is KV-cache allocation and graph init.
